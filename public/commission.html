@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Request | Mike LaPeruta Art</title>
+  <link rel="stylesheet" href="./css/styles.css"/>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="brand">MIKE LAPERUTA ART</div>
+    <nav class="menu">
+      <a href="./index.html">Home</a>
+      <a href="./gallery.html">Gallery</a>
+      <a href="./shop.html">Available Art</a>
+      <a href="./commission.html">Request</a>
+      <a href="./contact.html" class="pill">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container section">
+  <div class="section-title">
+    <div>
+      <h2>Request a Commission</h2>
+      <p>Sketchcards, comic covers, or paintings. Mike will reach out with a quote.</p>
+    </div>
+  </div>
+
+  <div class="notice small">
+    After you submit, you will see a confirmation screen. If a fixed price is agreed, pay via
+    <b>PayPal</b> (mikelaperuta@gmail.com) or <b>Venmo</b> (@mikelaperuta).  
+    Please include your name and request type in the payment note.
+  </div>
+
+  <div class="hr"></div>
+
+  <div class="form">
+    <div id="toast" style="display:none"></div>
+
+    <form id="requestForm">
+      <div class="row">
+        <div>
+          <label>Request Type</label>
+          <select name="requestType" required>
+            <option value="sketchcard">Sketchcard</option>
+            <option value="comic_cover">Comic Cover</option>
+            <option value="painting">Painting</option>
+          </select>
+        </div>
+        <div>
+          <label>Size</label>
+          <select name="size" required>
+            <option value="sketchcard_standard">Sketchcard (standard)</option>
+            <option value="9x12">9x12</option>
+            <option value="11x14">11x14</option>
+            <option value="16x20">16x20</option>
+            <option value="custom">Custom (describe in details)</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Details of your request</label>
+      <textarea name="details" required placeholder="Describe characters, pose, background, style, deadlines, and any must-haves."></textarea>
+
+      <label>Optional reference image</label>
+      <input type="file" name="refImage" id="refImage" accept="image/*">
+
+      <div class="hr"></div>
+
+      <h3 style="margin:0 0 8px">Your Information</h3>
+
+      <div class="row">
+        <div>
+          <label>Full Name</label>
+          <input name="fullName" required>
+        </div>
+        <div>
+          <label>Email</label>
+          <input name="email" type="email" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Phone (optional)</label>
+          <input name="phone">
+        </div>
+        <div>
+          <label>Best Contact Method</label>
+          <select name="bestContact" required>
+            <option value="email">Email</option>
+            <option value="phone">Phone</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Shipping Address</label>
+      <input name="address1" placeholder="Address line 1" required>
+      <input name="address2" placeholder="Address line 2 (optional)">
+      <div class="row">
+        <div><input name="city" placeholder="City" required></div>
+        <div><input name="state" placeholder="State" required></div>
+      </div>
+      <div class="row">
+        <div><input name="zip" placeholder="ZIP" required></div>
+        <div><input name="country" placeholder="Country" value="United States" required></div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Your PayPal Username or Email</label>
+          <input name="customerPaypal" required placeholder="example@email.com or @username">
+        </div>
+        <div>
+          <label>Your Venmo Username</label>
+          <input name="customerVenmo" required placeholder="@username">
+        </div>
+      </div>
+
+      <button class="btn primary" type="submit">Submit Request</button>
+    </form>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">© <span data-year></span> Mike LaPeruta Art.</div>
+</footer>
+
+<script type="module" src="./js/commission.js"></script>
+</body>
+</html>

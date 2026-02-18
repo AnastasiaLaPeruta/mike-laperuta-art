@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Available Art | Mike LaPeruta Art</title>
+  <link rel="stylesheet" href="./css/styles.css"/>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="brand">MIKE LAPERUTA ART</div>
+    <nav class="menu">
+      <a href="./index.html">Home</a>
+      <a href="./gallery.html">Gallery</a>
+      <a href="./shop.html">Available Art</a>
+      <a href="./commission.html">Request</a>
+      <a href="./contact.html" class="pill">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container section">
+  <div class="section-title">
+    <div>
+      <h2>Available Art</h2>
+      <p>Buy originals Mike has listed. Items show Sold automatically.</p>
+    </div>
+  </div>
+
+  <div class="notice small">
+    <b>Payment required immediately after submitting the purchase form.</b><br/>
+    Send payment to <b>PayPal: mikelaperuta@gmail.com</b> or <b>Venmo: @mikelaperuta</b>.
+    Include your name and item title in the payment note.
+  </div>
+
+  <div class="hr"></div>
+
+  <div id="shopGrid" class="grid cards"></div>
+
+  <div class="hr"></div>
+
+  <div class="form">
+    <h3 style="margin:0 0 8px">Purchase Form</h3>
+    <div class="small">Select an item above, then complete this form. Customers do not need an account.</div>
+
+    <div id="toast" style="display:none;margin-top:12px"></div>
+
+    <form id="purchaseForm">
+      <label>Selected Item</label>
+      <input id="selectedItem" type="text" placeholder="Click an item above" readonly required>
+
+      <div class="row">
+        <div>
+          <label>Full Name</label>
+          <input name="fullName" required>
+        </div>
+        <div>
+          <label>Email</label>
+          <input name="email" type="email" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Phone (optional)</label>
+          <input name="phone">
+        </div>
+        <div>
+          <label>Best Contact Method</label>
+          <select name="bestContact" required>
+            <option value="email">Email</option>
+            <option value="phone">Phone</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Shipping Address</label>
+      <input name="address1" placeholder="Address line 1" required>
+      <input name="address2" placeholder="Address line 2 (optional)">
+      <div class="row">
+        <div><input name="city" placeholder="City" required></div>
+        <div><input name="state" placeholder="State" required></div>
+      </div>
+      <div class="row">
+        <div><input name="zip" placeholder="ZIP" required></div>
+        <div><input name="country" placeholder="Country" value="United States" required></div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Your PayPal Username or Email</label>
+          <input name="customerPaypal" placeholder="example@email.com or @username" required>
+        </div>
+        <div>
+          <label>Your Venmo Username</label>
+          <input name="customerVenmo" placeholder="@username" required>
+        </div>
+      </div>
+
+      <label>Notes (optional)</label>
+      <textarea name="notes" placeholder="Any shipping notes or details..."></textarea>
+
+      <div class="hr"></div>
+
+      <button class="btn primary" type="submit">Submit Purchase</button>
+    </form>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">© <span data-year></span> Mike LaPeruta Art.</div>
+</footer>
+
+<script type="module" src="./js/shop.js"></script>
+</body>
+</html>

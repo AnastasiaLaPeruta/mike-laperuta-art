@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin | Mike LaPeruta Art</title>
+  <link rel="stylesheet" href="./css/styles.css"/>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="brand">MIKE LAPERUTA ART</div>
+    <nav class="menu">
+      <a href="./index.html">Home</a>
+      <a href="./shop.html">Available Art</a>
+      <a href="./commission.html">Request</a>
+      <a href="./contact.html" class="pill">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container section">
+  <div class="section-title">
+    <div>
+      <h2>Admin Dashboard</h2>
+      <p>Only Mike logs in. Customers never need an account.</p>
+    </div>
+    <button id="logoutBtn" class="btn" style="display:none">Log out</button>
+  </div>
+
+  <div id="toast" style="display:none"></div>
+
+  <div id="loginBox" class="form">
+    <h3 style="margin:0 0 8px">Login</h3>
+    <div class="small">Use the admin email/password created in Firebase Authentication.</div>
+    <form id="loginForm" style="margin-top:10px">
+      <label>Email</label>
+      <input name="email" type="email" required>
+      <label>Password</label>
+      <input name="password" type="password" required>
+      <button class="btn primary" type="submit" style="margin-top:10px">Login</button>
+    </form>
+  </div>
+
+  <div id="adminBox" style="display:none">
+    <div class="grid cards">
+      <div class="form">
+        <h3 style="margin:0 0 8px">Create Listing</h3>
+        <form id="listingForm">
+          <label>Title</label>
+          <input name="title" required>
+          <div class="row">
+            <div>
+              <label>Price (USD)</label>
+              <input name="price" type="number" min="0" step="0.01" required>
+            </div>
+            <div>
+              <label>Size</label>
+              <input name="size" placeholder="11x14, sketchcard, etc." required>
+            </div>
+          </div>
+          <label>Description</label>
+          <textarea name="description" placeholder="Optional details..."></textarea>
+          <label>Image</label>
+          <input type="file" id="listingImage" accept="image/*" required>
+          <button class="btn primary" type="submit" style="margin-top:10px">Publish Listing</button>
+        </form>
+      </div>
+
+      <div class="form">
+        <h3 style="margin:0 0 8px">Quick Notes</h3>
+        <div class="small">
+          Purchases: customers submit form, then pay immediately via PayPal or Venmo.<br/><br/>
+          Commissions: customer submits request, Mike replies with quote and details.<br/><br/>
+          Payment accounts:<br/>
+          PayPal: <b>mikelaperuta@gmail.com</b><br/>
+          Venmo: <b>@mikelaperuta</b>
+        </div>
+      </div>
+
+      <div class="form">
+        <h3 style="margin:0 0 8px">Listings</h3>
+        <div class="small">Click a listing to toggle sold/unsold if needed.</div>
+        <div class="hr"></div>
+        <div id="listingList" class="small" style="color:var(--muted)">Loading...</div>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+
+    <div class="form">
+      <h3 style="margin:0 0 8px">Orders and Requests</h3>
+      <div class="small">Mark contacted, paid, shipped, completed. Export later if needed.</div>
+      <div class="hr"></div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Customer</th>
+            <th>Details</th>
+            <th>Payment IDs</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">© <span data-year></span> Mike LaPeruta Art.</div>
+</footer>
+
+<script type="module" src="./js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Gallery | Mike LaPeruta Art</title>
+  <link rel="stylesheet" href="./css/styles.css"/>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="brand">MIKE LAPERUTA ART</div>
+    <nav class="menu">
+      <a href="./index.html">Home</a>
+      <a href="./gallery.html">Gallery</a>
+      <a href="./shop.html">Available Art</a>
+      <a href="./commission.html">Request</a>
+      <a href="./contact.html" class="pill">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container section">
+  <div class="section-title">
+    <div>
+      <h2>Gallery</h2>
+      <p>Selected works. (This page can be static images or later powered by listings too.)</p>
+    </div>
+    <a class="btn" href="./shop.html">See Available Art</a>
+  </div>
+
+  <div id="galleryGrid" class="gallery"></div>
+
+  <div id="modal" class="modal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div id="modalTitle" style="font-weight:700">Artwork</div>
+        <div class="x" id="closeModal">Close</div>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" alt="Artwork"/>
+        <div class="modal-info">
+          <h3 id="modalH3"></h3>
+          <p id="modalDesc"></p>
+          <div class="hr"></div>
+          <div class="small">For commissions: submit a request. For available originals: check the shop.</div>
+          <div class="cta-row" style="margin-top:12px">
+            <a class="btn" href="./commission.html">Request</a>
+            <a class="btn" href="./shop.html">Shop</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">© <span data-year></span> Mike LaPeruta Art.</div>
+</footer>
+
+<script type="module" src="./js/gallery.js"></script>
+</body>
+</html>

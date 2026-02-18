@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Contact | Mike LaPeruta Art</title>
+  <link rel="stylesheet" href="./css/styles.css"/>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="brand">MIKE LAPERUTA ART</div>
+    <nav class="menu">
+      <a href="./index.html">Home</a>
+      <a href="./gallery.html">Gallery</a>
+      <a href="./shop.html">Available Art</a>
+      <a href="./commission.html">Request</a>
+      <a href="./contact.html" class="pill">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container section">
+  <div class="section-title">
+    <div>
+      <h2 id="title">Contact</h2>
+      <p id="subtitle">Reach out any time.</p>
+    </div>
+  </div>
+
+  <div id="completeBox" class="notice" style="display:none">
+    <h3 style="margin:0 0 8px">Transaction complete</h3>
+    <div class="small">
+      Please pay through <b>Venmo</b> or <b>PayPal</b> if a set price was provided.  
+      The artist will reach out to you if more details are needed.<br/><br/>
+      <b>PayPal:</b> mikelaperuta@gmail.com<br/>
+      <b>Venmo:</b> @mikelaperuta<br/><br/>
+      If you have any issues or need to contact for any reason, please email:
+      <b>mikelaperuta@gmail.com</b>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+
+  <div class="form">
+    <h3 style="margin:0 0 8px">Email</h3>
+    <div class="small">
+      <b>mikelaperuta@gmail.com</b>
+    </div>
+
+    <div class="hr"></div>
+
+    <h3 style="margin:0 0 8px">Admin</h3>
+    <div class="small">
+      Mike can manage requests, orders, and listings here:
+      <a class="btn" href="./admin.html" style="margin-top:10px">Admin Login</a>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">© <span data-year></span> Mike LaPeruta Art.</div>
+</footer>
+
+<script type="module">
+  import { setYear } from "./js/ui.js";
+  setYear();
+  const p = new URLSearchParams(location.search);
+  const complete = p.get("complete");
+  if (complete){
+    document.querySelector("#completeBox").style.display = "block";
+    document.querySelector("#title").textContent = "Complete";
+    document.querySelector("#subtitle").textContent = complete === "purchase"
+      ? "Your purchase form has been submitted."
+      : "Your request has been submitted.";
+  }
+</script>
+</body>
+</html>
